@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Vehicle Purchase Recommendation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ecf0f1;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        .winner {
+            border-left: 8px solid #27ae60;
+            background-color: #f9fdfa;
+        }
+        .runner-up {
+            border-left: 8px solid #f39c12;
+        }
+        .eliminated {
+            border-left: 8px solid #e74c3c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e1e8ed;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .badge-green { background-color: #27ae60; }
+        .badge-orange { background-color: #f39c12; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Independent Vehicle Due Diligence Report</h1>
+        <p><strong>Prepared for:</strong> 10-15 Year Family Ownership | <strong>Budget:</strong> ₹11,00,000 (On-Road, Lucknow)</p>
+        <p><strong>Primary Requirements:</strong> Absolute Safety, Unmatched Reliability, Low Maintenance Cost.</p>
+    </div>
+
+    <div class="card winner">
+        <span class="badge badge-green">OVERALL WINNER</span>
+        <h2>Maruti Suzuki Dzire (New 4th Generation)</h2>
+        <p>Based on recent market developments, the new generation of the Maruti Dzire is the most mathematically sound vehicle for a 15-year family ownership within this budget.</p>
+        
+        <h3>Why it Won:</h3>
+        <ul>
+            <li><strong>World-Class Safety:</strong> The biggest historical weakness of Maruti sedans has been resolved. The new Dzire achieved a flawless 5-star adult safety rating and a 4-star child safety rating in the rigorous Global NCAP crash tests. Both Bharat NCAP and Global NCAP officially rate its bodyshell structure as stable.</li>
+            <li><strong>Standard Safety Equipment:</strong> It comes factory-equipped with 6 airbags and Electronic Stability Control (ESC) as standard features across every variant, guaranteeing high safety even without buying the top model.</li>
+            <li><strong>Bulletproof Engine:</strong> Uses a proven, naturally aspirated Maruti engine that promises over a decade of mechanical reliability without the complex, expensive failures associated with modern turbo engines.</li>
+            <li><strong>Cost of Ownership:</strong> Best-in-class fuel efficiency paired with the most extensive and inexpensive service network in Uttar Pradesh ensures absolute peace of mind and lowest running costs over a 10-15 year horizon.</li>
+        </ul>
+    </div>
+
+    <div class="card runner-up">
+        <span class="badge badge-orange">STRONG RUNNER-UP</span>
+        <h2>Maruti Suzuki Brezza (VXI Variant)</h2>
+        <p>The Brezza remains an exceptional and indestructible family SUV, perfect for those who heavily prefer a high driving position and better ground clearance over a sedan.</p>
+        
+        <h3>Key Points:</h3>
+        <ul>
+            <li><strong>Proven Safety:</strong> Built on a highly stable platform, securing a verified 4-star crash safety rating.</li>
+            <li><strong>Pricing Context:</strong> The VXI variant fits just within the budget constraint, carrying an on-road price in Lucknow of roughly ₹10.36 Lakh to ₹10.76 Lakh. </li>
+            <li><strong>The Trade-Off:</strong> The primary reason it placed second is that the VXI variant under ₹11L only offers 2 front airbags, whereas the winning Dzire provides a 5-star stable shell equipped with 6 airbags for a lower price.</li>
+        </ul>
+    </div>
+
+    <div class="card eliminated">
+        <h2>Why The Competitors Were Eliminated</h2>
+        <table>
+            <tr>
+                <th>Vehicle</th>
+                <th>Reason for Elimination</th>
+            </tr>
+            <tr>
+                <td><strong>Tata Nexon</strong></td>
+                <td>While possessing excellent safety ratings, it was disqualified due to long-term mechanical reliability risks and a highly inconsistent after-sales service network in UP, which jeopardizes a 15-year ownership goal.</td>
+            </tr>
+            <tr>
+                <td><strong>Mahindra XUV 3XO</strong></td>
+                <td>An excellent vehicle with strong engines, but features a compromised boot space that struggles to accommodate luggage for a family of 5 on road trips. Furthermore, new Mahindra electronics historically suffer from first-batch glitches.</td>
+            </tr>
+            <tr>
+                <td><strong>Tata Punch</strong></td>
+                <td>The 1.2L naturally aspirated 3-cylinder engine will feel heavily underpowered and sluggish on highway overtakes when loaded with 5 passengers and luggage.</td>
+            </tr>
+            <tr>
+                <td><strong>Nissan Magnite</strong></td>
+                <td>Nissan's sparse service network in Tier-2/Tier-3 areas and questionable 15-year long-term brand commitment to the Indian market make it a risky investment for a primary family car.</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Final Conclusion & Action Plan</h2>
+        <p><strong>Recommendation:</strong> Proceed with booking the <strong>Maruti Suzuki Dzire (New 4th Generation)</strong>.</p>
+        <p>It successfully marries Maruti's legendary low-maintenance ownership and reliability with a verified 5-Star Global NCAP safety rating. It is highly advised to purchase the top-tier variant (ZXI) that fits within the ₹11,00,000 on-road budget to secure factory-fitted infotainment and convenience features, minimizing the need for aftermarket electrical modifications.</p>
+    </div>
+
+</body>
+</html>
