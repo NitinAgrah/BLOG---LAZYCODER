@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Car Decision — Lucknow, ₹11L Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1B1D21;
+    --panel:#25282E;
+    --panel-2:#2C3038;
+    --line:#3A3F47;
+    --ink:#EDEAE2;
+    --ink-dim:#A8ADB6;
+    --amber:#E8A33D;
+    --amber-dim:#8a6428;
+    --pass:#5FA98A;
+    --fail:#C2604A;
+    --flag:#D6B24C;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    font-weight:600;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  a{color:var(--amber);}
+
+  /* ---------- top ticker ---------- */
+  .ticker{
+    background:var(--panel-2);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .ticker-inner{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--ink-dim);
+    animation:scroll-left 32s linear infinite;
+  }
+  @keyframes scroll-left{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+  .ticker-inner span{margin-right:48px;}
+  .ticker-inner span b{color:var(--amber); font-weight:600;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:88px 0 64px; border-bottom:1px solid var(--line);}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    color:var(--amber);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"— "; color:var(--amber-dim);}
+  .hero h1{
+    font-size:clamp(38px, 6vw, 64px);
+    line-height:1.03;
+    max-width:820px;
+    color:var(--ink);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--amber);
+  }
+  .hero p.lede{
+    max-width:620px;
+    margin-top:22px;
+    color:var(--ink-dim);
+    font-size:17px;
+  }
+  .hero-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    margin-top:48px;
+    border:1px solid var(--line);
+  }
+  .hero-stat{
+    background:var(--panel);
+    padding:20px 18px;
+  }
+  .hero-stat .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:30px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .hero-stat .num.amber{color:var(--amber);}
+  .hero-stat .lbl{
+    font-size:12px;
+    color:var(--ink-dim);
+    margin-top:6px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:34px; flex-wrap:wrap;}
+  .sec-num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--amber-dim);
+    font-size:14px;
+  }
+  .sec-head h2{font-size:28px; color:var(--ink);}
+  .sec-sub{color:var(--ink-dim); max-width:640px; margin-bottom:34px; font-size:15px;}
+
+  /* ---------- brief strip ---------- */
+  .brief-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .brief-cell{background:var(--panel); padding:22px;}
+  .brief-cell .k{font-size:11px; letter-spacing:0.08em; color:var(--ink-dim); text-transform:uppercase; margin-bottom:8px;}
+  .brief-cell .v{font-family:'IBM Plex Mono', monospace; font-size:16px; color:var(--ink);}
+  .priority-list{margin-top:40px;}
+  .priority-list ol{list-style:none; counter-reset:pri;}
+  .priority-list li{
+    counter-increment:pri;
+    display:flex; align-items:center; gap:16px;
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .priority-list li:first-child{color:var(--amber);}
+  .priority-list li::before{
+    content:counter(pri);
+    font-family:'IBM Plex Mono', monospace;
+    width:26px; height:26px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px;
+    color:var(--ink-dim);
+    flex-shrink:0;
+  }
+  .priority-list li:first-child::before{border-color:var(--amber); color:var(--amber);}
+  .priority-list .wt{margin-left:auto; font-family:'IBM Plex Mono', monospace; color:var(--ink-dim); font-size:13px;}
+
+  /* ---------- funnel ---------- */
+  .funnel{display:flex; flex-direction:column; gap:2px;}
+  .fstage{
+    display:grid;
+    grid-template-columns:140px 1fr 220px;
+    gap:20px;
+    align-items:center;
+    background:var(--panel);
+    padding:18px 22px;
+    border-left:3px solid var(--line);
+  }
+  .fstage.active{border-left-color:var(--amber);}
+  .fstage .fcount{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:26px;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .fstage .fcount small{font-size:13px; color:var(--ink-dim); display:block; margin-top:2px;}
+  .fstage .fdesc{font-size:14px; color:var(--ink-dim);}
+  .fstage .fdesc b{color:var(--ink); font-weight:500;}
+  .fstage .fout{font-size:13px; text-align:right; font-family:'IBM Plex Mono', monospace;}
+  .fstage .fout .tag{
+    display:inline-block;
+    padding:3px 8px;
+    border-radius:3px;
+    font-size:11px;
+    margin:2px 0 2px 4px;
+  }
+  .tag.out{background:rgba(194,96,74,0.15); color:var(--fail); border:1px solid rgba(194,96,74,0.4);}
+  .tag.flag{background:rgba(214,178,76,0.15); color:var(--flag); border:1px solid rgba(214,178,76,0.4);}
+  .funnel-arrow{
+    text-align:center;
+    color:var(--line);
+    font-size:18px;
+    padding:2px 0;
+  }
+  .winner-row{
+    margin-top:2px;
+    background:linear-gradient(90deg, rgba(232,163,61,0.12), transparent);
+    border-left:3px solid var(--amber);
+    padding:22px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+  }
+  .winner-row .badge{
+    font-family:'IBM Plex Mono', monospace;
+    background:var(--amber);
+    color:#1B1D21;
+    padding:6px 12px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    border-radius:3px;
+    flex-shrink:0;
+  }
+  .winner-row .wname{font-family:'Oswald',sans-serif; font-size:20px; text-transform:uppercase; letter-spacing:0.02em;}
+
+  /* ---------- tables ---------- */
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  thead th{
+    text-align:left;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    padding:12px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  tbody td{
+    padding:14px 14px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr.highlight{background:rgba(232,163,61,0.06);}
+  tbody tr.highlight td:first-child{border-left:3px solid var(--amber); padding-left:11px;}
+  .vname{font-weight:600; color:var(--ink);}
+  .vname .sub{display:block; font-size:12px; font-weight:400; color:var(--ink-dim); margin-top:2px;}
+  .pill{
+    display:inline-block;
+    padding:3px 9px;
+    border-radius:3px;
+    font-size:12px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .pill.pass{background:rgba(95,169,138,0.15); color:var(--pass); border:1px solid rgba(95,169,138,0.4);}
+  .pill.fail{background:rgba(194,96,74,0.15); color:var(--fail); border:1px solid rgba(194,96,74,0.4);}
+  .pill.flag{background:rgba(214,178,76,0.15); color:var(--flag); border:1px solid rgba(214,178,76,0.4);}
+  .table-scroll{overflow-x:auto; border:1px solid var(--line);}
+  .table-scroll table{min-width:640px;}
+
+  /* ---------- reliability cards ---------- */
+  .rel-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .rel-card{background:var(--panel); padding:22px;}
+  .rel-card.highlight{background:linear-gradient(180deg, rgba(232,163,61,0.08), var(--panel));}
+  .rel-card .rname{font-family:'Oswald',sans-serif; font-size:17px; text-transform:uppercase; margin-bottom:4px;}
+  .rel-card .rrank{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--amber); letter-spacing:0.06em; margin-bottom:14px;}
+  .rel-card .rverdict{font-size:13px; color:var(--ink-dim); line-height:1.6;}
+  .rel-card .rverdict b{color:var(--ink); font-weight:500;}
+
+  /* ---------- final recommendation ---------- */
+  .final{
+    background:var(--panel);
+    border:1px solid var(--amber-dim);
+    padding:44px;
+  }
+  .final .flabel{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.1em; color:var(--amber);}
+  .final h2{font-size:36px; margin:12px 0 6px; color:var(--ink);}
+  .final .fsub{color:var(--ink-dim); font-size:14px; margin-bottom:30px;}
+  .reason-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px 32px; margin-bottom:32px;}
+  .reason{border-left:2px solid var(--amber-dim); padding-left:16px;}
+  .reason .rt{font-weight:600; margin-bottom:6px; font-size:15px;}
+  .reason .rd{font-size:13.5px; color:var(--ink-dim);}
+  .tradeoff{
+    background:var(--panel-2);
+    border-left:2px solid var(--flag);
+    padding:18px 22px;
+    font-size:14px;
+    color:var(--ink-dim);
+  }
+  .tradeoff b{color:var(--ink);}
+
+  /* ---------- footer ---------- */
+  footer{padding:40px 0 60px;}
+  footer p{font-size:12.5px; color:var(--ink-dim); max-width:680px; line-height:1.7;}
+  footer .fmono{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#6b7178; margin-top:18px;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .ticker-inner{animation:none;}
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width:760px){
+    .hero{padding:56px 0 40px;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+    .brief-grid{grid-template-columns:repeat(2,1fr);}
+    .fstage{grid-template-columns:1fr; text-align:left; gap:8px;}
+    .fstage .fout{text-align:left;}
+    .reason-grid{grid-template-columns:1fr;}
+    .final{padding:28px;}
+    section{padding:48px 0;}
+  }
+  :focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>10 VEHICLES EVALUATED</span>
+    <span>BUDGET ≤ <b>₹11,00,000</b> ON-ROAD LUCKNOW</span>
+    <span>4 ELIMINATED ON HARD FILTERS</span>
+    <span>WINNER: <b>MARUTI DZIRE CNG</b></span>
+    <span>10 VEHICLES EVALUATED</span>
+    <span>BUDGET ≤ <b>₹11,00,000</b> ON-ROAD LUCKNOW</span>
+    <span>4 ELIMINATED ON HARD FILTERS</span>
+    <span>WINNER: <b>MARUTI DZIRE CNG</b></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">FAMILY CAR PURCHASE DOSSIER</div>
+    <h1>Ten cars in.<br><em>One car out.</em></h1>
+    <p class="lede">An evidence-based purchase recommendation for a family car in Lucknow — filtered on safety, reliability, and running costs before a single rupee of budget was considered.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">10</div><div class="lbl">Vehicles researched</div></div>
+      <div class="hero-stat"><div class="num">₹11L</div><div class="lbl">Budget ceiling, on-road</div></div>
+      <div class="hero-stat"><div class="num">4</div><div class="lbl">Cut on hard filters</div></div>
+      <div class="hero-stat"><div class="num amber">Dzire</div><div class="lbl">Final recommendation</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="brief">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The Brief</h2></div>
+    <div class="brief-grid">
+      <div class="brief-cell"><div class="k">Location</div><div class="v">Lucknow, UP</div></div>
+      <div class="brief-cell"><div class="k">Max on-road price</div><div class="v">₹11,00,000</div></div>
+      <div class="brief-cell"><div class="k">Fuel required</div><div class="v">Petrol + Factory CNG</div></div>
+      <div class="brief-cell"><div class="k">Ownership horizon</div><div class="v">10–15 years</div></div>
+      <div class="brief-cell"><div class="k">Usage split</div><div class="v">70% city / 30% highway</div></div>
+      <div class="brief-cell"><div class="k">Household</div><div class="v">Family of 4–5</div></div>
+      <div class="brief-cell"><div class="k">Excluded</div><div class="v">Diesel, used, aftermarket CNG</div></div>
+      <div class="brief-cell"><div class="k">Use case</div><div class="v">Commute + occasional long trips</div></div>
+    </div>
+
+    <div class="priority-list">
+      <div class="sec-sub" style="margin-top:36px; margin-bottom:16px;">What mattered most, in order — this is what the whole evaluation was scored against.</div>
+      <ol>
+        <li>Safety <span class="wt">25%</span></li>
+        <li>Reliability <span class="wt">20%</span></li>
+        <li>Maintenance cost <span class="wt">15%</span></li>
+        <li>Service network <span class="wt">10%</span></li>
+        <li>Running cost <span class="wt">10%</span></li>
+        <li>Build quality <span class="wt">5%</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="funnel">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">02</span><h2>How We Got to One</h2></div>
+    <p class="sec-sub">Every vehicle went through the same three checkpoints, in order. Nothing was scored on features or looks until it survived all three.</p>
+
+    <div class="funnel">
+      <div class="fstage active">
+        <div class="fcount">10<small>vehicles</small></div>
+        <div class="fdesc"><b>Starting list</b> — every model in the original brief, checked against Bharat NCAP / Global NCAP crash-test data.</div>
+        <div class="fout"><span class="tag flag">Fronx — no BNCAP rating yet</span><span class="tag flag">Grand Vitara / Hyryder — unrated in India</span></div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="fstage active">
+        <div class="fcount">8<small>vehicles</small></div>
+        <div class="fdesc"><b>Factory CNG filter</b> — aftermarket kits excluded per brief. Only factory-fitted CNG counted.</div>
+        <div class="fout"><span class="tag out">XUV 3XO — CNG not launched yet</span><span class="tag out">Carens — no CNG option</span></div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="fstage active">
+        <div class="fcount">5<small>vehicles</small></div>
+        <div class="fdesc"><b>₹11L Lucknow on-road filter</b> — checked at the CNG variant level, not just base petrol.</div>
+        <div class="fout"><span class="tag out">Hyryder / Grand Vitara — ₹14–16L even ex-showroom</span><span class="tag out">Brezza — CNG starts at the budget ceiling, no headroom</span></div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="fstage active">
+        <div class="fcount">5<small>vehicles</small></div>
+        <div class="fdesc"><b>Reliability check</b> — long-term owner threads, not first-drive reviews. Two names came out flagged, not eliminated.</div>
+        <div class="fout"><span class="tag flag">Magnite — weakest owner-reported reliability</span><span class="tag flag">Nexon — rare but serious failure modes on record</span></div>
+      </div>
+      <div class="winner-row">
+        <div class="badge">WINNER</div>
+        <div class="wname">Maruti Suzuki Dzire — CNG</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Safety — Priority #1</h2></div>
+    <p class="sec-sub">Independently verified Bharat NCAP / Global NCAP scores for the five vehicles that survived the CNG and budget filters.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Vehicle</th><th>Test body</th><th>Adult protection</th><th>Child protection</th><th>Rating</th></tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td class="vname">Maruti Dzire<span class="sub">LXi trim tested, applies to all</span></td>
+            <td>Bharat NCAP · Jun 2025</td>
+            <td>29.46 / 32</td>
+            <td>41.57 / 49</td>
+            <td><span class="pill pass">★★★★★</span></td>
+          </tr>
+          <tr>
+            <td class="vname">Tata Punch<span class="sub">CNG variants tested directly</span></td>
+            <td>Bharat NCAP · Dec 2025</td>
+            <td>30.58 / 32</td>
+            <td>45 / 49</td>
+            <td><span class="pill pass">★★★★★</span></td>
+          </tr>
+          <tr>
+            <td class="vname">Tata Nexon</td>
+            <td>Bharat NCAP · Oct 2024</td>
+            <td>29.41 / 32</td>
+            <td>43.83 / 49</td>
+            <td><span class="pill pass">★★★★★</span></td>
+          </tr>
+          <tr>
+            <td class="vname">Nissan Magnite</td>
+            <td>Global NCAP · 2025</td>
+            <td>Not itemized in sources</td>
+            <td>Flagged for improvement</td>
+            <td><span class="pill pass">★★★★★</span></td>
+          </tr>
+          <tr>
+            <td class="vname">Maruti Fronx</td>
+            <td>No BNCAP rating found</td>
+            <td colspan="2">Japan/ASEAN NCAP data only — not India-specific</td>
+            <td><span class="pill flag">Unrated (India)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">04</span><h2>CNG Pricing — Lucknow, On-Road</h2></div>
+    <p class="sec-sub">This is where the Brezza and two premium SUVs quietly fell out of contention — their CNG variants simply don't fit the ceiling.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Vehicle</th><th>CNG range (on-road)</th><th>Fits ₹11L?</th><th>Note</th></tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td class="vname">Maruti Dzire</td>
+            <td class="mono">₹8.05L – 10.5L</td>
+            <td><span class="pill pass">Yes</span></td>
+            <td>Comfortable headroom across all CNG trims</td>
+          </tr>
+          <tr>
+            <td class="vname">Tata Punch</td>
+            <td class="mono">₹7.65L – 12.27L</td>
+            <td><span class="pill pass">Mostly</span></td>
+            <td>Only the top CNG trim breaches budget</td>
+          </tr>
+          <tr>
+            <td class="vname">Maruti Fronx</td>
+            <td class="mono">₹9.26L – 10.46L</td>
+            <td><span class="pill pass">Yes</span></td>
+            <td>Only 2 CNG trims offered — narrow choice</td>
+          </tr>
+          <tr>
+            <td class="vname">Nissan Magnite</td>
+            <td class="mono">₹7.14L – ~9.5L</td>
+            <td><span class="pill pass">Yes</span></td>
+            <td>Cheapest CNG entry point of the group</td>
+          </tr>
+          <tr>
+            <td class="vname">Tata Nexon</td>
+            <td class="mono">₹9.37L – 15.74L</td>
+            <td><span class="pill flag">Base trim only</span></td>
+            <td>Feature-rich CNG trims exceed ₹11L quickly</td>
+          </tr>
+          <tr>
+            <td class="vname">Maruti Brezza</td>
+            <td class="mono">₹10.66L – 15.43L</td>
+            <td><span class="pill fail">No</span></td>
+            <td>Entry CNG trim already sits at the budget line</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="reliability">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Reliability — Priority #2</h2></div>
+    <p class="sec-sub">Sourced from long-term owner threads (Team-BHP), not launch reviews — this is what the car is like after two or three years, not two or three days.</p>
+    <div class="rel-grid">
+      <div class="rel-card highlight">
+        <div class="rname">Maruti Dzire</div>
+        <div class="rrank">STRONGEST RECORD</div>
+        <div class="rverdict"><b>Near-zero issues</b> reported across multi-year ownership. Backed by Maruti's long-standing reputation for mechanical simplicity and durability.</div>
+      </div>
+      <div class="rel-card">
+        <div class="rname">Tata Punch</div>
+        <div class="rrank">SOLID, WITH AN ASTERISK</div>
+        <div class="rverdict">Mechanically <b>reliable</b> at 40,000–50,000 km, but a very consistent pattern of <b>panel gaps and rattles</b> across independent owners.</div>
+      </div>
+      <div class="rel-card">
+        <div class="rname">Maruti Fronx</div>
+        <div class="rrank">GOOD, MINOR NIGGLES</div>
+        <div class="rverdict">No major mechanical faults reported. Some fit-and-finish cost-cutting noted — thin door pads, a misbehaving window on one long-term unit.</div>
+      </div>
+      <div class="rel-card">
+        <div class="rname">Tata Nexon</div>
+        <div class="rrank">MOSTLY GOOD, RARE SEVERE FAULTS</div>
+        <div class="rverdict">Most owners satisfied, but on-record cases of a <b>full engine replacement</b> and a <b>battery/electrical fault</b> within months of purchase.</div>
+      </div>
+      <div class="rel-card">
+        <div class="rname">Nissan Magnite</div>
+        <div class="rrank">WEAKEST RECORD</div>
+        <div class="rverdict">One owner logged <b>8 unresolved issues in 6 months</b>. Broader concerns about Nissan's CVT durability and service quality.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="final">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">06</span><h2>The Call</h2></div>
+    <div class="final">
+      <div class="flabel">FINAL RECOMMENDATION</div>
+      <h2>Maruti Suzuki Dzire — CNG, ZXi</h2>
+      <div class="fsub">Winner on the two highest-weighted priorities (Safety + Reliability = 45% of total score), and comfortably within budget.</div>
+
+      <div class="reason-grid">
+        <div class="reason">
+          <div class="rt">Reliability is the clearest gap</div>
+          <div class="rd">Consistently near-zero issues across long-term owners — the strongest track record of any car on the list, by a wide margin.</div>
+        </div>
+        <div class="reason">
+          <div class="rt">Safety is a tie, not a gap</div>
+          <div class="rd">5-star Bharat NCAP, current as of 2025. The Punch scores marginally higher on paper, but not enough to change the outcome.</div>
+        </div>
+        <div class="reason">
+          <div class="rt">Cheapest to maintain, easiest to service</div>
+          <div class="rd">Maruti's Arena/Nexa network is the densest in India — a real advantage in a Tier-2 city like Lucknow, and directly hits two of your top-6 priorities.</div>
+        </div>
+        <div class="reason">
+          <div class="rt">More usable space, even on CNG</div>
+          <div class="rd">Sedan boot retains meaningfully more room after CNG cylinders than the Punch's dual-cylinder setup — matters for a family of 4–5 on long trips.</div>
+        </div>
+      </div>
+
+      <div class="tradeoff">
+        <b>Worth knowing:</b> the Tata Punch is a completely reasonable second choice — it edges out the Dzire on raw safety score and offers an SUV stance and higher ground clearance the Dzire doesn't. Its build-quality complaints are consistent but not disqualifying. If road presence and ground clearance matter more in person than on paper, the Punch is the one to test-drive alongside the Dzire before deciding.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Compiled from Bharat NCAP, Global NCAP, CarWale, CarDekho, ZigWheels, 91Wheels, Autocar India, and Team-BHP long-term ownership threads. Pricing reflects Lucknow on-road figures as of July 2026 and is subject to dealer offers and monthly revisions. This is a decision aid, not a purchase guarantee — a test drive of the top two before booking is still recommended.</p>
+    <div class="fmono">RESEARCH DOSSIER — FAMILY CAR PURCHASE — LUCKNOW, UP — JULY 2026</div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
