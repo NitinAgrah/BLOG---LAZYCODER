@@ -1,0 +1,303 @@
+// =======================================================
+// 🧠 GENERAL EDITOR BEHAVIOR
+// =======================================================
+{
+  // Improve typing and suggestion behavior
+  "editor.suggestSelection": "first",
+  "editor.acceptSuggestionOnEnter": "smart",
+  "editor.find.cursorMoveOnType": false,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.formatOnType": true,
+
+  // Cursor & scrolling ergonomics
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.smoothScrolling": true,
+
+  // Structural editing improvements
+  "editor.linkedEditing": true,
+  "editor.stickyScroll.enabled": true,
+  "editor.codeLensFontFamily": "'Dank Mono'",
+  "editor.codeLensFontSize": 12,
+
+  // Folding & large file handling
+  "editor.foldingMaximumRegions": 10000,
+
+  // Accessibility explicitly disabled
+  "editor.accessibilitySupport": "off",
+
+  // Unicode highlighting intentionally relaxed
+  "editor.unicodeHighlight.invisibleCharacters": false,
+  "editor.unicodeHighlight.ambiguousCharacters": false,
+
+  // Highlight references & decorators
+  "editor.colorDecorators": true,
+  "editor.semanticHighlighting.enabled": true,
+  "editor.semanticTokenColorCustomizations": {
+    "enabled": true
+  },
+
+  // =======================================================
+  // 🎨 FONT & VISUAL APPEARANCE
+  // =======================================================
+  "editor.fontFamily": "Dank Mono,Monolisa, Cartograph CF, IBM Plex Mono",
+  "editor.fontLigatures": true,
+  "editor.fontWeight": "normal",
+  "editor.fontVariations": true,
+  "editor.lineHeight": 1.5,
+  "editor.tabSize": 2,
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.showTabs": "multiple",
+  "workbench.editor.labelFormat": "default",
+  "workbench.editor.empty.hint": "hidden",
+  "workbench.sideBar.location": "left",
+  "workbench.statusBar.visible": true,
+  "workbench.layoutControl.enabled": false,
+  "workbench.tree.indent": 10,
+  "workbench.tree.renderIndentGuides": "none",
+  "workbench.tree.enableStickyScroll": false,
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.tips.enabled": false,
+
+  // =======================================================
+  // 🗂 FILE EXPLORER & FILE HANDLING
+  // =======================================================
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.autoReveal": true,
+  "explorer.compactFolders": false,
+  "explorer.fileNesting.enabled": false,
+  "explorer.sortOrder": "type",
+
+  // Trim behavior aligned with Salesforce diffs
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": false,
+  "files.defaultLanguage": "apex",
+
+  // Ignore legacy Java tooling noise
+  "files.exclude": {
+    "**/.classpath": true,
+    "**/.project": true,
+    "**/.settings": true,
+    "**/.factorypath": true
+  },
+
+  // =======================================================
+  // 🧪 DIFF EDITOR
+  // =======================================================
+  "diffEditor.renderSideBySide": true,
+  "diffEditor.codeLens": true,
+  "diffEditor.ignoreTrimWhitespace": true,
+  "diffEditor.maxComputationTime": 0,
+
+  // =======================================================
+  // 🧾 LANGUAGE FORMATTERS (GLOBAL + PER LANGUAGE)
+  // =======================================================
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "[css]": {
+    "editor.defaultFormatter": "vscode.css-language-features"
+  },
+
+  "[scss]": {
+    "editor.defaultFormatter": "vscode.css-language-features"
+  },
+
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "rvest.vs-code-prettier-eslint"
+  },
+
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "[cpp]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.wordBasedSuggestions": "off",
+    "editor.suggest.insertMode": "replace"
+  },
+
+  "[python]": {
+    "editor.wordBasedSuggestions": "off",
+    "editor.defaultFormatter": "ms-python.black-formatter"
+  },
+
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java"
+  },
+
+  "[php]": {
+    "editor.defaultFormatter": "bmewburn.vscode-intelephense-client"
+  },
+
+  "[visualforce]": {
+    "editor.defaultFormatter": "salesforce.salesforcedx-vscode-visualforce",
+    "editor.formatOnSave": false,
+    "editor.formatOnType": false
+  },
+
+  "[apex]": {
+    "editor.defaultFormatter": "VishalSkywalker.apex-helper"
+  },
+
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  "[apex-anon]": {
+    "editor.defaultFormatter": "Kanko.aura-helper"
+  },
+
+  // =======================================================
+  // 🎯 PRETTIER – SALESFORCE / LWC SAFE DEFAULTS
+  // =======================================================
+  "prettier.printWidth": 80,
+  "prettier.tabWidth": 2,
+  "prettier.useTabs": false,
+  "prettier.semi": false,
+  "prettier.singleQuote": true,
+  "prettier.jsxSingleQuote": true,
+  "prettier.trailingComma": "none",
+  "prettier.arrowParens": "always",
+  "prettier.quoteProps": "as-needed",
+  "prettier.bracketSameLine": true,
+  "prettier.singleAttributePerLine": true,
+  "prettier.htmlWhitespaceSensitivity": "ignore",
+  "prettier.proseWrap": "preserve",
+  "prettier.embeddedLanguageFormatting": "off",
+  "prettier.requireConfig": false,
+
+  // =======================================================
+  // 🧠 JAVASCRIPT & TYPESCRIPT INTELLIGENCE
+  // =======================================================
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.preferences.importModuleSpecifier": "non-relative",
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "javascript.suggest.completeFunctionCalls": true,
+  "javascript.format.enable": true,
+
+  // =======================================================
+  // 🚀 SALESFORCE DX / APEX / LWC
+  // =======================================================
+  "salesforcedx-vscode-apex.enable-semantic-errors": true,
+  "salesforcedx-vscode-apex.advanced.enable-completion-statistics": true,
+  "salesforcedx-vscode-core.retrieve-test-code-coverage": true,
+  "salesforcedx-vscode-core.experimental.enableSourceTrackingForDeployAndRetrieve": false,
+  "salesforcedx-vscode-apex.java.home": "C:\\Program Files\\Java\\jdk-17",
+
+  // Apex quality tooling
+  "apexPMD.runOnFileSave": false,
+  "apexPMD.jrePath": "\"C:\\Program Files\\Java\\jdk-17\"",
+
+  // =======================================================
+  // 🖥 TERMINAL
+  // =======================================================
+  "terminal.integrated.fontFamily": "'Monolisa'",
+  "terminal.integrated.fontSize": 15,
+  "terminal.integrated.lineHeight": 1.25,
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.gpuAcceleration": "auto",
+  "terminal.integrated.minimumContrastRatio": 1,
+  "terminal.integrated.defaultProfile.windows": "Command Prompt",
+
+  // =======================================================
+  // 🔐 SECURITY / TRUST
+  // =======================================================
+  "security.workspace.trust.enabled": false,
+  "security.workspace.trust.banner": "never",
+  "security.promptForLocalFileProtocolHandling": false,
+
+  // =======================================================
+  // 🧩 EXTENSIONS / MISC
+  // =======================================================
+  "eslint.format.enable": true,
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+
+  // Auto-save tuned for coding
+  "files.autoSave": "afterDelay",
+  "eslint.validate": ["javascript", "javascriptreact", "lwc"],
+  "eslint.run": "onSave",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "json.schemas": [
+  
+  
+  
+  ], // Enable background image (matching "fluentui.wallpaper" setting)
+  "fluentui.wallpaper": "C:\\path\\to\\your\\wallpaper.jpg", // Path to your wallpaper (absolute path)
+  "fluentui.accent": "#005fb8", // Accent color (HEX values only)
+  "fluentui.darkBackground": "#202020", // Dark mode background (HEX values only)
+  "fluentui.lightBackground": "#ffffff",
+  "window.controlsStyle": "custom",
+  "fluentui.wallpaperPath": "C:\\Users\\Nitin\\Downloads\\1276648.png",
+  "fluentui.enableWallpaper": true,
+  "workbench.colorCustomizations": {
+    "terminal.background": "#00000000"
+  },
+  "sf-colorg.rules": [
+    {
+      "regex": "^ACS Prod$",
+      "color": "#C4453C"
+    },
+    {
+      "regex": "^ACS UAT$",
+      "color": "#2E7D32"
+    },
+    {
+      "regex": "^ACS QA$",
+      "color": "#F9A825"
+    },
+    {
+      "regex": "^ACS Dev$",
+      "color": "#1565C0"
+    },
+    {
+      "regex": "^Nitin Dev$",
+      "color": "#9B51E0"
+    }
+  ],
+  "workbench.productIconTheme": "fluent-icons",
+  "workbench.colorTheme": "Modern Monokai",
+  "claudeCode.preferredLocation": "panel",
+  "window.commandCenter": false,
+  "workbench.startupEditor": "none",
+  "agenticInstaller.sources": [
+    {
+      "owner": "forcedotcom",
+      "repo": "sf-skills",
+      "branch": "main",
+      "path": "skills"
+    },
+    {
+      "owner": "Jaganpro",
+      "repo": "sf-skills",
+      "branch": "main",
+      "path": "skills"
+    },
+    {
+      "owner": "PranavNagrecha",
+      "repo": "AwesomeSalesforceSkills",
+      "branch": "main",
+      "path": "skills"
+    }
+  ],
+  "js/ts.preferences.organizeImports": {
+    
+  }
+}
